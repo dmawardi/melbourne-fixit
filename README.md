@@ -142,7 +142,7 @@ Only include profiles the business controls. Leave it empty if there aren't any 
 
 Admins are emailed about every new request, and customers get a confirmation. These emails include emergency alerts, so production needs all of the following:
 
-- **A queue worker.** Emails are queued, so without `php artisan queue:work` running (under Supervisor, for example) none are sent.
+- **A queue worker.** Every email is queued, including email verification and password reset links, so without `php artisan queue:work` running (under Supervisor, for example) none are sent and users can't verify their account or reset their password. Failed sends land in the `failed_jobs` table.
 - **A mail service.** Replace `MAIL_MAILER=log` and set a real `MAIL_FROM_ADDRESS`.
 - **The correct `APP_URL`,** which email links are built from.
 - **`BUSINESS_PHONE`,** which customers are told to call if they need help in a hurry.
